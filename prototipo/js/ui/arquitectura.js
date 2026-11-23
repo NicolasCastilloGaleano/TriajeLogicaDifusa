@@ -22,7 +22,7 @@
       zona: 'nucleo', nombre: 'Motor de inferencia difusa', corto: 'Mamdani en dos capas con piso de seguridad.',
       descripcion: 'Aplica la secuencia de la inferencia difusa con encadenamiento hacia adelante: de los signos a los compromisos y de ahí a la prioridad.',
       puntos: ['Fuzzificación según grupo etario.', 'Y = mínimo, O = máximo.', 'Agregación por máximo.', 'Defuzzificación por centroide.', 'Piso de seguridad por banderas y reglas críticas.'],
-      ejemplo: () => 'signos → fuzzificar → capa 1 (compromisos)\n      → capa 2 (prioridad) → agregar\n      → centroide → piso de seguridad → nivel'
+      ejemplo: () => '1. Signos vitales\n2. Fuzzificar\n3. Capa 1: compromisos\n4. Capa 2: prioridad\n5. Agregar\n6. Centroide\n7. Piso de seguridad\n8. Nivel de triage'
     },
     base: {
       zona: 'nucleo', nombre: 'Base de conocimiento', corto: `${T.reglas.length} reglas, variables, banderas y ontología.`,
@@ -51,8 +51,8 @@
   };
 
   const ZONAS = [
-    ['usuario', 'ENTORNO DE USUARIO', 'Datos y preguntas ↕ prioridad y explicación'],
-    ['nucleo', 'NÚCLEO DE RAZONAMIENTO', 'Ingeniería del conocimiento ↕ actualización de reglas'],
+    ['usuario', 'ENTORNO DE USUARIO', ['Datos y preguntas', 'Prioridad y explicación']],
+    ['nucleo', 'NÚCLEO DE RAZONAMIENTO', ['Actualización de reglas', 'Conocimiento adquirido']],
     ['desarrollo', 'ENTORNO DE DESARROLLO', null]
   ];
 
@@ -70,7 +70,8 @@
       const modulos = Object.entries(MODULOS).filter(([, m]) => m.zona === zona);
       return `<div class="zona ${zona}"><p>${rotulo}</p><div class="modulos">
         ${modulos.map(([id, m]) => `<button class="modulo" data-modulo="${id}"><strong>${esc(m.nombre)}</strong><span>${esc(m.corto)}</span></button>`).join('')}
-        </div></div>${flujo ? `<p class="flujo">${esc(flujo)}</p>` : ''}`;
+        </div></div>${flujo ? `<div class="flujo">
+          <span><b>↓</b>${esc(flujo[0])}</span><span><b>↑</b>${esc(flujo[1])}</span></div>` : ''}`;
     }).join('');
 
     $('#vista-arquitectura').innerHTML = `<div class="mapa">

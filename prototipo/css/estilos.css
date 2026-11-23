@@ -196,7 +196,8 @@ td.mono { font-family: var(--mono); font-size: .8rem; }
 .modulo:hover, .modulo.activo { border-color: var(--acento); }
 .modulo strong { display: block; font-size: .88rem; }
 .modulo span { font-size: .76rem; color: var(--suave); }
-.flujo { text-align: center; font: .74rem var(--mono); color: var(--suave); margin: -4px 0 6px; }
+.flujo { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; font-size: .76rem; color: var(--suave); margin: -2px 0 8px; }
+.flujo b { color: var(--acento); font-size: 1rem; margin-right: 6px; }
 .inspector { position: sticky; top: 72px; }
 pre { margin: 8px 0 0; padding: 9px; background: var(--fondo); border: 1px solid var(--borde); border-radius: 8px; font: .76rem/1.45 var(--mono); color: #7dd3fc; overflow-x: auto; white-space: pre-wrap; }
 .inspector ul { padding-left: 18px; font-size: .86rem; margin: 6px 0; }
