@@ -2,218 +2,317 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Triaje San Rafael: el sistema explicado</title>
-  <style>
-    :root {
-      --fondo: #090d16; --superficie: #111827; --superficie-2: #1a2333; --borde: #2a3446;
-      --texto: #f1f5f9; --suave: #a3afc2; --acento: #22b8cf; --violeta: #a78bfa;
-      --n1: #ef4444; --n2: #f97316; --n3: #eab308; --n4: #22c55e; --n5: #3b82f6;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
-    body { margin: 0; background: var(--fondo); color: var(--texto); font: 17px/1.65 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-    a { color: var(--acento); }
-    .marco { max-width: 1120px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 40px; }
-    header { padding: 56px 24px 32px; max-width: 1120px; margin: 0 auto; }
-    .sobretitulo { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento); font-weight: 700; margin: 0 0 8px; }
-    h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; margin: 0 0 14px; }
-    .entrada { font-size: 1.15rem; color: var(--suave); max-width: 720px; margin: 0; }
-    .boton { display: inline-block; margin-top: 20px; padding: 9px 16px; border-radius: 8px; background: #0e7f91; color: #fff; font-weight: 600; text-decoration: none; }
-    .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 28px; }
-    .dato { padding: 14px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; }
-    .dato strong { display: block; font-size: 1.6rem; line-height: 1.2; }
-    .dato span { font-size: .84rem; color: var(--suave); }
-    nav { position: sticky; top: 16px; align-self: start; font-size: .9rem; }
-    nav p { margin: 0 0 6px; font-weight: 700; color: var(--suave); font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
-    nav a { display: block; padding: 3px 0; color: var(--suave); text-decoration: none; }
-    nav a:hover { color: var(--acento); }
-    section { padding: 8px 0 32px; border-top: 1px solid var(--borde); }
-    section > .rotulo { font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; color: var(--acento); font-weight: 700; margin: 20px 0 0; }
-    h2 { font-size: 1.65rem; line-height: 1.25; margin: 4px 0 12px; }
-    h3 { margin: 0 0 4px; font-size: 1rem; }
-    p { margin: 0 0 12px; }
-    .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0; }
-    .tarjeta { padding: 14px 16px; background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; font-size: .95rem; }
-    .tarjeta p { margin: 0; color: var(--suave); }
-    .tabla { overflow-x: auto; margin: 14px 0; }
-    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    th { text-align: left; color: var(--suave); background: var(--superficie-2); font-size: .8rem; }
-    th, td { padding: 9px 11px; border-bottom: 1px solid var(--borde); vertical-align: top; }
-    .regla { padding: 14px 16px; margin: 14px 0; background: var(--superficie); border-left: 4px solid var(--violeta); border-radius: 8px; font-family: "Cascadia Mono", Consolas, monospace; font-size: .86rem; overflow-x: auto; }
-    .regla b { color: var(--acento); }
-    .flujo { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 16px 0; font-size: .88rem; }
-    .flujo span { padding: 6px 11px; background: var(--superficie-2); border: 1px solid var(--borde); border-radius: 8px; }
-    .flujo i { font-style: normal; color: var(--acento); }
-    .niveles { display: grid; gap: 6px; margin: 14px 0; }
-    .nivel { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 12px; background: var(--superficie); border-radius: 8px; border-left: 5px solid; font-size: .92rem; }
-    .nivel b { font-size: 1.1rem; }
-    .nota { padding: 12px 14px; margin: 14px 0; background: #2a2208; border: 1px solid #5a4a12; border-radius: 8px; color: #fde68a; font-size: .95rem; }
-    footer { padding: 24px; text-align: center; color: var(--suave); font-size: .85rem; border-top: 1px solid var(--borde); }
-    @media (max-width: 860px) {
-      .marco { display: block; padding: 0 16px; }
-      header { padding: 32px 16px 20px; }
-      nav { position: static; margin-bottom: 20px; }
-      nav a { display: inline-block; margin-right: 12px; }
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema experto difuso que apoya la priorización de pacientes en un centro de salud rural.">
+  <title>Triaje San Rafael</title>
+  <!-- Las fuentes son opcionales: sin internet se usan las del sistema y la página no espera. -->
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;display=swap">
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <header>
-    <p class="sobretitulo">Ingeniería del Conocimiento · Proyecto 1</p>
-    <h1>Un sistema experto difuso para decidir a quién atender primero</h1>
-    <p class="entrada">En un centro de salud rural, "me duele leve" o "no respira bien" pueden significar cosas muy distintas. Este sistema convierte esa ambigüedad en conocimiento explicable, y deja la decisión en manos del personal de salud.</p>
-    <a class="boton" href="../prototipo/index.html">Abrir el prototipo</a>
-    <div class="datos">
-      <div class="dato"><strong>5</strong><span>niveles de la Res. 5596 de 2015</span></div>
-      <div class="dato"><strong>50</strong><span>reglas difusas en dos capas</span></div>
-      <div class="dato"><strong>22</strong><span>banderas rojas</span></div>
-      <div class="dato"><strong>20</strong><span>casos sintéticos de validación</span></div>
-    </div>
-  </header>
+  <a class="saltar" href="#contenido">Ir al contenido</a>
 
-  <div class="marco">
-    <nav aria-label="Contenido">
-      <p>Contenido</p>
-      <a href="#contexto">Contexto</a>
-      <a href="#que-hace">Qué hace</a>
-      <a href="#variables">Variables</a>
-      <a href="#reglas">Reglas</a>
-      <a href="#inferencia">Inferencia</a>
-      <a href="#explicacion">Explicación</a>
-      <a href="#resultados">Resultados</a>
-      <a href="#etica">Ética</a>
-      <a href="#limitaciones">Limitaciones</a>
-      <a href="#cierre">Cierre</a>
-    </nav>
-
-    <main>
-      <section id="contexto">
-        <p class="rotulo">Contexto</p>
-        <h2>Priorizar sin especialistas, a tres horas y media del hospital</h2>
-        <p>El Centro de Salud Rural San Rafael atiende a cerca de 7.800 personas de seis veredas, a unos 2.350 metros de altitud. Tiene dos enfermeras, un médico rural rotativo y un formato de triaje en papel. Ante casos complejos, el personal llama al hospital de referencia.</p>
-        <div class="tarjetas">
-          <div class="tarjeta"><h3>El problema</h3><p>Los criterios dependen de la experiencia y de protocolos escritos de forma general.</p></div>
-          <div class="tarjeta"><h3>La ambigüedad</h3><p>"Fiebre alta" puede ser una sensación o 38,5 °C medidos. "Ataque" puede ser una convulsión o un desmayo.</p></div>
-          <div class="tarjeta"><h3>La propuesta</h3><p>Tratar esa ambigüedad como insumo, con variables lingüísticas difusas y reglas explicables.</p></div>
-        </div>
-      </section>
-
-      <section id="que-hace">
-        <p class="rotulo">Qué hace</p>
-        <h2>Recibe signos y síntomas, sugiere un nivel y lo justifica</h2>
-        <p>El personal registra signos vitales, dolor, conciencia, trabajo respiratorio y banderas rojas. También puede escribir lo que dice el paciente. El sistema sugiere uno de los cinco niveles definidos por la Resolución 5596 de 2015 y muestra las reglas que lo sustentan.</p>
-        <div class="niveles">
-          <div class="nivel" style="border-color:var(--n1)"><b>I</b><span>Riesgo vital. Atención inmediata.</span></div>
-          <div class="nivel" style="border-color:var(--n2)"><b>II</b><span>Posible deterioro rápido. No debe superar 30 minutos.</span></div>
-          <div class="nivel" style="border-color:var(--n3)"><b>III</b><span>Requiere estudio o tratamiento en urgencias.</span></div>
-          <div class="nivel" style="border-color:var(--n4)"><b>IV</b><span>Sin riesgo evidente, con posible complicación.</span></div>
-          <div class="nivel" style="border-color:var(--n5)"><b>V</b><span>Sin deterioro del estado general. También recibe atención.</span></div>
-        </div>
-        <p>La resolución define estas categorías, pero no trae umbrales de signos vitales: cada institución define su método. Por eso los umbrales provienen de otras guías clínicas.</p>
-      </section>
-
-      <section id="variables">
-        <p class="rotulo">Variables difusas</p>
-        <h2>El mismo número no significa lo mismo para todos</h2>
-        <p>En lógica difusa, un valor puede pertenecer a la vez a varios conjuntos. Un dolor de 4/10 es en parte "leve" y en parte "moderado". Así se evitan los cortes bruscos: 37,9 °C y 38,0 °C no quedan en mundos distintos.</p>
-        <div class="tarjetas">
-          <div class="tarjeta"><h3>Ajuste por edad</h3><p>150 latidos por minuto son una alarma en un adulto y un valor normal en un lactante.</p></div>
-          <div class="tarjeta"><h3>Ajuste por altitud</h3><p>A 2.350 m, la saturación esperada es menor. Los cortes se interpolaron desde los valores de MinSalud y OPS para 2.200 y 2.600 m.</p></div>
-          <div class="tarjeta"><h3>Lo dicho y lo medido</h3><p>Si alguien dice "me duele leve" con signos de choque, el sistema lo señala.</p></div>
-        </div>
-      </section>
-
-      <section id="reglas">
-        <p class="rotulo">Reglas</p>
-        <h2>Dos capas para no perder el razonamiento</h2>
-        <p>La primera versión usaba reglas nítidas SI-ENTONCES con cortes fijos. Tenía un defecto: con 37,9 °C el paciente quedaba en Triage V y con 38,0 °C en Triage IV. La <a href="../prototipo/clasico/index.html">versión clásica</a> sigue disponible para comparar.</p>
-        <p>Combinar ocho variables directamente exigiría demasiadas reglas. Por eso hay una capa intermedia con los compromisos que menciona la norma: respiratorio, hemodinámico y neurológico, además del sistémico y la carga de dolor.</p>
-        <div class="regla"><b>R04</b> SI Saturación es baja Y Frecuencia respiratoria es alta<br>ENTONCES Compromiso respiratorio es grave</div>
-        <div class="regla"><b>R33</b> SI Compromiso respiratorio es grave o crítico<br>ENTONCES Triage II</div>
-        <p>Son 25 reglas en cada capa, y cada una conserva su fuente.</p>
-      </section>
-
-      <section id="inferencia">
-        <p class="rotulo">Inferencia</p>
-        <h2>Del signo vital a la prioridad</h2>
-        <div class="flujo">
-          <span>Datos del paciente</span><i>→</i><span>Fuzzificación</span><i>→</i><span>Compromisos</span><i>→</i><span>Reglas de prioridad</span><i>→</i><span>Agregación</span><i>→</i><span>Centroide</span><i>→</i><span>Piso de seguridad</span><i>→</i><span>Nivel sugerido</span>
-        </div>
-        <p>El motor usa inferencia Mamdani con encadenamiento hacia adelante. El centroide tiene un riesgo: puede promediar una regla grave con otras leves. En triaje, ese promedio puede ser peligroso.</p>
-        <p>Por eso existe un <strong>piso de seguridad</strong>: el nivel final nunca es menos urgente que el que imponga una bandera roja o una regla crítica muy activada. Y si falta un dato, no se asume normal: con faltantes no se concluye Triage V, y con tres o más el resultado es provisional.</p>
-      </section>
-
-      <section id="explicacion">
-        <p class="rotulo">Explicación</p>
-        <h2>Una sugerencia sin razones no sirve en la práctica clínica</h2>
-        <p>Como en MYCIN, el sistema experto médico de los años setenta, explicar es parte del producto. Cada resultado muestra la regla decisiva, su fuerza, el puntaje, los grados de pertenencia y lo que faltó medir.</p>
-        <div class="regla">La regla R37 tuvo fuerza 1.00: SI Carga de dolor es grave ENTONCES Triage II.<br>El centroide dio 60.9 sobre 100, que corresponde a Triage II.</div>
-      </section>
-
-      <section id="resultados">
-        <p class="rotulo">Resultados</p>
-        <h2>Reconoce la gravedad que conoce y falla en lo que no conoce</h2>
-        <div class="datos">
-          <div class="dato"><strong>70 %</strong><span>concordancia exacta (14 de 20)</span></div>
-          <div class="dato"><strong>0,84</strong><span>kappa ponderado</span></div>
-          <div class="dato"><strong>60 %</strong><span>sensibilidad en Triage I y II (6 de 10)</span></div>
-          <div class="dato"><strong>20 %</strong><span>subtriaje (4 de 20)</span></div>
-          <div class="dato"><strong>10 %</strong><span>sobretriaje (2 de 20)</span></div>
-          <div class="dato"><strong>&lt; 2 ms</strong><span>tiempo promedio</span></div>
-        </div>
-        <p style="margin-top:16px">Estas cifras son de la tercera validación. Los números no mejoraron de una ronda a otra, y esa es la lección más útil del proyecto.</p>
-        <div class="tabla"><table>
-          <thead><tr><th>Ronda</th><th>Concordancia</th><th>Sensibilidad I y II</th><th>Subtriaje</th><th>Qué reveló</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>90 %</td><td>100 %</td><td>0 %</td><td>Pacientes alertas llegaban a Triage I. Los casos se parecían a las reglas.</td></tr>
-            <tr><td>2</td><td>75 %</td><td>78 %</td><td>20 %</td><td>Faltaban síntomas coronarios atípicos, antecedentes y lesiones menores.</td></tr>
-            <tr><td>3</td><td>70 %</td><td>60 %</td><td>20 %</td><td>Faltan meningitis, preeclampsia y fiebre con defensas bajas, entre otras.</td></tr>
-          </tbody>
-        </table></div>
-        <p>Cada ronda se hizo más difícil a propósito, así que no son comparables. Los errores corregidos no volvieron: en los casos de rondas anteriores ya no hay subtriaje. Pero cada ronda nueva encontró presentaciones que ninguna regla describe.</p>
-        <p>Los tres Triage I acertaron. Los cuatro subtriajes fueron cuadros graves sin regla o bandera que los reconociera: un posible síndrome coronario sin dolor de pecho, una posible meningitis, una posible preeclampsia y fiebre durante una quimioterapia.</p>
-        <p>Sexo, vereda y escolaridad no cambiaron ningún resultado en 240 corridas, porque no son variables del sistema. Pero un sesgo puede entrar por otro lado: en la segunda ronda, una mujer con síntomas coronarios atípicos quedó en Triage IV porque la bandera describía la presentación típica.</p>
-        <p class="nota">Estas cifras no demuestran eficacia clínica. El equipo escribió las reglas y también fijó los niveles esperados, y ningún profesional de salud los revisó. Un subtriaje de 20 % y una sensibilidad de 60 % no serían aceptables en un sistema real.</p>
-      </section>
-
-      <section id="etica">
-        <p class="rotulo">Ética y práctica</p>
-        <h2>Si acierta, ¿por qué no dejar que decida solo?</h2>
-        <p>Porque el triaje implica juzgar a una persona, no solo sus números. El sistema no ve la apariencia del paciente ni conoce lo que no se le registró.</p>
-        <div class="tabla"><table>
-          <thead><tr><th>Pregunta</th><th>Problema de fondo</th><th>Respuesta del sistema</th></tr></thead>
-          <tbody>
-            <tr><td>¿Quién responde por un error?</td><td>Responsabilidad en decisiones asistidas</td><td>El profesional decide, y el cambio de nivel exige un motivo</td></tr>
-            <tr><td>¿Hasta dónde se puede confiar?</td><td>Uso fuera del dominio validado</td><td>Aviso permanente y resultado provisional cuando faltan datos</td></tr>
-            <tr><td>¿Cómo se protegen los datos?</td><td>Los datos de salud son sensibles</td><td>Sin nombres ni documentos, y solo en memoria</td></tr>
-            <tr><td>¿Trata igual a todos?</td><td>Sesgos por edad, cultura o forma de hablar</td><td>Rangos por edad y contraste con lo medido. El riesgo no desaparece</td></tr>
-            <tr><td>¿Puede dejar a alguien sin atención?</td><td>La norma prohíbe usar el triage para negarla</td><td>El Triage V indica expresamente que se atiende</td></tr>
-          </tbody>
-        </table></div>
-      </section>
-
-      <section id="limitaciones">
-        <p class="rotulo">Limitaciones</p>
-        <h2>Lo que este prototipo todavía no es</h2>
-        <div class="tarjetas">
-          <div class="tarjeta"><h3>Sin validación clínica</h3><p>Reglas y casos no han sido revisados por médicos o enfermeras.</p></div>
-          <div class="tarjeta"><h3>Muestra pequeña</h3><p>Veinte casos sintéticos no alcanzan para medir el desempeño por grupo.</p></div>
-          <div class="tarjeta"><h3>Conocimiento incompleto</h3><p>Solo reconoce lo que está escrito. Sin expertos clínicos, la lista de presentaciones graves nunca estará completa.</p></div>
-          <div class="tarjeta"><h3>Rangos aproximados</h3><p>Los valores pediátricos y varios cortes son aproximaciones por confirmar.</p></div>
-          <div class="tarjeta"><h3>Sin memoria</h3><p>No guarda registros: al cerrar la página se borra la cola.</p></div>
-        </div>
-      </section>
-
-      <section id="cierre">
-        <p class="rotulo">Cierre</p>
-        <h2>Convertir palabras vagas en decisiones que se pueden revisar</h2>
-        <p>El aporte del proyecto no es automatizar el triaje, sino hacer explícito un conocimiento que hoy depende de la experiencia: qué significa cada expresión, qué datos la confirman y por qué un paciente pasa antes que otro. Ese conocimiento queda escrito, se puede discutir y se puede mejorar con el personal de salud. La validación también dejó claro su límite: un sistema experto no es mejor que el conocimiento que le entregaron, y por eso el experto humano sigue siendo indispensable.</p>
-        <a class="boton" href="../prototipo/index.html">Probar el prototipo</a>
-      </section>
-    </main>
+  <div class="barra">
+    <span class="barra-titulo" id="barra-titulo">Inicio</span>
+    <button type="button" id="abrir-ruta" aria-expanded="false" aria-controls="ruta">Índice</button>
   </div>
 
-  <footer>Proyecto académico con datos sintéticos. No es una herramienta clínica validada.</footer>
+  <aside class="ruta" id="ruta">
+    <a class="marca" href="#inicio">Triaje San Rafael <small>2.350 m s. n. m.</small></a>
+    <nav class="camino" id="camino" aria-label="Índice de la página">
+      <svg class="sendero" aria-hidden="true"><path class="sendero-base"/><path class="sendero-hecho"/></svg>
+      <ol>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#centro">El centro de salud</a></li>
+        <li><a href="#palabras">Las palabras</a></li>
+        <li><a href="#escalon">El escalón</a></li>
+        <li><a href="#edad">La edad</a></li>
+        <li><a href="#razonamiento">El razonamiento</a></li>
+        <li><a href="#piso">El piso de seguridad</a></li>
+        <li><a href="#conocimiento">El conocimiento</a></li>
+        <li><a href="#reto">Decida usted</a></li>
+        <li><a href="#resultados">Los resultados</a></li>
+        <li><a href="#etica">La ética</a></li>
+        <li><a href="#cierre">Cierre</a></li>
+      </ol>
+    </nav>
+    <div class="ruta-pie">
+      <div class="ruta-botones">
+        <button type="button" id="cambiar-tema">Modo noche</button>
+        <button type="button" id="presentar">Presentar</button>
+      </div>
+      <p>Apoya la decisión clínica. No la reemplaza.</p>
+    </div>
+  </aside>
+
+  <main id="contenido">
+    <p class="sin-motor" id="sin-motor" hidden>No se encontró el motor del prototipo. Abra esta página desde la carpeta completa del proyecto para usar las demostraciones.</p>
+
+    <section id="inicio" class="portada" tabindex="-1" aria-labelledby="t-inicio">
+      <canvas id="montanas" aria-hidden="true"></canvas>
+      <div class="ancho portada-contenido">
+        <div class="portada-texto">
+          <h1 id="t-inicio">Dijo que le dolía “leve”.</h1>
+          <p class="entrada">Tiene 67 años y llegó desde la vereda Alto de la Cruz. Mida sus signos uno por uno y vea cómo la niebla se despeja.</p>
+          <p class="portada-nota">Un sistema experto difuso que ayuda a decidir a quién atender primero y explica por qué. El caso es sintético y el cálculo lo hace el motor real del prototipo.</p>
+        </div>
+        <div class="hoja" role="group" aria-labelledby="t-hoja">
+          <div class="hoja-cabeza">
+            <h2 id="t-hoja">Hoja de triaje</h2>
+            <span>Caso sintético V09</span>
+          </div>
+          <dl id="hoja-datos" class="hoja-datos"></dl>
+          <div class="hoja-resultado" aria-live="polite">
+            <span class="sello" id="hoja-sello" role="img"></span>
+            <p id="hoja-texto"></p>
+          </div>
+          <div class="botones">
+            <button type="button" class="boton principal" id="hoja-medir">Medir</button>
+            <button type="button" class="boton" id="hoja-todo">Medir todo</button>
+            <button type="button" class="boton" id="hoja-reiniciar">Reiniciar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="centro" tabindex="-1" aria-labelledby="t-centro">
+      <div class="ancho">
+        <h2 id="t-centro">A tres horas y media del casco urbano, alguien decide quién pasa primero</h2>
+        <div class="dos">
+          <div class="prosa">
+            <p>El Centro de Salud Rural San Rafael atiende a cerca de <strong>7.800 personas</strong> de <strong>seis veredas</strong>. Tiene dos enfermeras y un médico rural rotativo. El triaje se hace en papel, con signos vitales y juicio clínico. En los casos complejos, el personal llama al hospital.</p>
+            <p>La Resolución 5596 de 2015 define cinco niveles de triage, pero <strong>no trae umbrales de signos vitales</strong>. Cada institución define su método, y la prioridad puede depender de quién esté de turno.</p>
+          </div>
+          <blockquote class="pregunta">¿Cómo modelar el conocimiento de triaje para apoyar la priorización, explicar cada decisión y proteger los datos sensibles?</blockquote>
+        </div>
+        <ol class="historia" aria-label="Historia del centro de salud">
+          <li><b>1998</b><span>Puesto de salud con una auxiliar de enfermería</span></li>
+          <li><b>2006</b><span>Centro de salud con médico itinerante</span></li>
+          <li><b>2012</b><span>Sala de observación y toma de muestras</span></li>
+          <li><b>2020</b><span>Apoyo telefónico del hospital urbano</span></li>
+          <li><b>2024</b><span>Dos enfermeras y un médico rotativo</span></li>
+        </ol>
+        <ul class="niveles" id="niveles" aria-label="Los cinco niveles de triage"></ul>
+      </div>
+    </section>
+
+    <section id="palabras" class="clara" tabindex="-1" aria-labelledby="t-palabras">
+      <div class="ancho">
+        <h2 id="t-palabras">Una frase puede significar cosas muy distintas</h2>
+        <p class="entrada">Esa ambigüedad nos ayuda a saber qué preguntar y qué medir. Elija una frase.</p>
+        <div class="frases" id="frases" role="group" aria-label="Frases de los pacientes"></div>
+        <div class="abanico" aria-live="polite">
+          <p class="cita" id="cita"></p>
+          <svg id="abanico-lineas" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <ul id="significados"></ul>
+        </div>
+        <p class="aclarar"><strong>Cómo se aclara:</strong> <span id="aclarar"></span></p>
+        <p class="pie">La frase nunca cambia el nivel por sí sola. El sistema compara lo dicho con lo registrado y avisa si no coinciden.</p>
+      </div>
+    </section>
+
+    <section id="escalon" tabindex="-1" aria-labelledby="t-escalon">
+      <div class="ancho">
+        <h2 id="t-escalon">Una décima de grado no debería cambiarlo todo</h2>
+        <p class="entrada">Nuestra primera versión usaba reglas con cortes fijos. Con 37,9 °C daba Triage V y con 38,0 °C, Triage IV. La versión difusa sube de forma gradual. Mueva la temperatura.</p>
+        <figure class="lamina">
+          <div class="control">
+            <label for="temp">Temperatura</label>
+            <output for="temp" id="temp-valor"></output>
+            <input type="range" id="temp" min="36.5" max="40" step="0.1" value="37.9">
+          </div>
+          <div class="botones">
+            <button type="button" class="boton" data-temp="37.9">37,9 °C</button>
+            <button type="button" class="boton" data-temp="38">38,0 °C</button>
+            <button type="button" class="boton" data-temp="39">39,0 °C</button>
+          </div>
+          <ul class="leyenda">
+            <li><i class="clave nitido"></i>Reglas nítidas: <strong id="lee-nitido"></strong></li>
+            <li><i class="clave difuso"></i>Motor difuso: <strong id="lee-difuso"></strong></li>
+          </ul>
+          <div class="desliza" tabindex="0" role="region" aria-label="Gráfica de temperatura"><svg id="grafica-temp" viewBox="0 0 760 330" role="img" aria-label="Comparación entre las reglas nítidas y el motor difuso según la temperatura"></svg></div>
+          <h3>Grados de pertenencia de esta temperatura</h3>
+          <div class="grados" id="grados-temp"></div>
+          <figcaption>Adulto de 40 años con dolor 1/10 y los demás signos normales. Las reglas nítidas solo dan un nivel, que se dibuja en el centro de su franja. El nivel difuso también tiene cortes, pero el puntaje muestra cuándo el paciente se acerca a uno.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="edad" class="clara" tabindex="-1" aria-labelledby="t-edad">
+      <div class="ancho">
+        <h2 id="t-edad">Los mismos signos no significan lo mismo a cualquier edad</h2>
+        <p class="entrada">Estos cuatro pacientes comparten los mismos signos vitales. Solo cambia la edad, y el motor usa los rangos de cada grupo. Mueva los valores.</p>
+        <div class="controles">
+          <div class="control"><label for="e-fc">Frecuencia cardiaca</label><output for="e-fc" id="e-fc-valor"></output><input type="range" id="e-fc" min="50" max="190" step="1" value="150"></div>
+          <div class="control"><label for="e-fr">Frecuencia respiratoria</label><output for="e-fr" id="e-fr-valor"></output><input type="range" id="e-fr" min="8" max="60" step="1" value="30"></div>
+          <div class="control"><label for="e-pas">Presión sistólica</label><output for="e-pas" id="e-pas-valor"></output><input type="range" id="e-pas" min="60" max="190" step="1" value="95"></div>
+        </div>
+        <div class="edades" id="edades"></div>
+        <p class="pie">Los demás datos son normales e iguales para todos. La saturación también se ajustó al lugar: a 2.350 m, el paso de normal a baja está en 91 % y el de baja a crítica, en 87 %. Los rangos pediátricos son aproximados y debe revisarlos un experto.</p>
+      </div>
+    </section>
+
+    <section id="razonamiento" class="oscura" tabindex="-1" aria-labelledby="t-razonamiento">
+      <div class="ancho">
+        <h2 id="t-razonamiento">Así razona el sistema</h2>
+        <p class="entrada">Primero evalúa qué está afectado en el cuerpo. Después, qué tan urgente es. Elija un paciente y toque un punto de la red para ver las reglas que pasan por él.</p>
+        <div class="frases" id="pacientes" role="group" aria-label="Pacientes de ejemplo"></div>
+        <div class="desliza" tabindex="0" role="region" aria-label="Red de reglas activadas"><svg id="red" viewBox="0 0 1000 620" role="group" aria-label="Red de signos, compromisos y niveles"></svg></div>
+        <p class="pie">El grosor de cada línea indica la fuerza de la regla. Las líneas grises llevan a “sin compromiso”.</p>
+        <div class="reglas-nodo" aria-live="polite">
+          <h3 id="nodo-titulo"></h3>
+          <ul id="nodo-reglas" class="lista-reglas"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="piso" tabindex="-1" aria-labelledby="t-piso">
+      <div class="ancho">
+        <h2 id="t-piso">Un promedio no puede ocultar una alarma</h2>
+        <p class="entrada">El motor resume las reglas de prioridad en un puntaje, el centroide. Si muchos signos son normales, ese promedio puede ocultar un hallazgo grave. El <strong>piso de seguridad</strong> lo evita. Elija una alarma para un adulto con signos normales.</p>
+        <div class="frases" id="alarmas" role="group" aria-label="Alarmas"></div>
+        <figure class="lamina">
+          <div class="desliza" tabindex="0" role="region" aria-label="Curva de salida"><svg id="grafica-piso" viewBox="0 0 760 310" role="img" aria-label="Curva de salida del motor con el centroide y el nivel final"></svg></div>
+          <figcaption id="piso-texto" aria-live="polite"></figcaption>
+        </figure>
+        <div class="dos">
+          <div class="prosa"><h3>Lo que no se midió no se toma como normal</h3><p>Si faltan uno o dos datos, el sistema no concluye Triage V. Si faltan tres o más, el resultado es al menos Triage III y queda como provisional.</p></div>
+          <div class="prosa"><h3>Los antecedentes solo suben la prioridad</h3><p>La diabetes, las defensas bajas o las enfermedades del corazón, del riñón o del pulmón nunca se usan para restarle importancia a un signo.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="conocimiento" class="clara" tabindex="-1" aria-labelledby="t-conocimiento">
+      <div class="ancho">
+        <h2 id="t-conocimiento">Cada regla se puede leer, discutir y corregir</h2>
+        <p class="entrada" id="resumen-base"></p>
+        <p class="cadena">
+          <b>Paciente</b> <i>presenta</i> <b>Manifestación</b> <i>evidencia</i> <b>Compromiso</b> <i>sugiere</i> <b>Nivel de triage</b> <i>confirmado por</i> <b>Decisión clínica</b>
+        </p>
+        <div class="dos">
+          <div class="prosa"><h3>De dónde sale</h3><p>Los niveles vienen de la Resolución 5596. Los umbrales se orientan con guías como NEWS2, PALS y AIEPI, y la saturación, con la guía de MinSalud y la OPS. Algunos cortes son aproximaciones del equipo. No entrevistamos a un experto clínico, y esa es nuestra principal limitación.</p></div>
+          <div class="prosa"><h3>Cómo está construido</h3><p>La interfaz, la base de conocimiento, los hechos del paciente, el motor y la explicación están separados. Así, una regla se puede corregir sin tocar el motor. El <a href="../prototipo/index.html">prototipo</a> muestra el mapa completo en la pestaña Arquitectura.</p></div>
+        </div>
+        <h3>Explore las reglas</h3>
+        <div class="filtros">
+          <div><label for="buscar-regla">Buscar</label><input type="search" id="buscar-regla" placeholder="Por ejemplo, saturación"></div>
+          <div><label for="filtrar-regla">Conclusión</label><select id="filtrar-regla">
+            <option value="">Todas</option><option value="capa1">Compromisos (capa 1)</option>
+            <option value="1">Triage I</option><option value="2">Triage II</option><option value="3">Triage III</option><option value="4">Triage IV</option><option value="5">Triage V</option>
+          </select></div>
+          <p id="cuenta-reglas" role="status"></p>
+        </div>
+        <ul class="lista-reglas catalogo" id="catalogo" tabindex="0" aria-label="Reglas encontradas"></ul>
+      </div>
+    </section>
+
+    <section id="reto" tabindex="-1" aria-labelledby="t-reto">
+      <div class="ancho">
+        <h2 id="t-reto">Decida usted</h2>
+        <p class="entrada">Estos cinco casos son de nuestra validación. Elija un nivel y compárelo con el del sistema y con el que esperaba el equipo. Incluimos a propósito tres casos en los que el sistema se equivoca.</p>
+        <div class="caso" id="caso">
+          <p class="caso-numero" id="caso-numero"></p>
+          <h3 id="caso-titulo" tabindex="-1"></h3>
+          <dl class="caso-datos" id="caso-datos"></dl>
+          <div class="votos" id="votos" role="group" aria-label="Su nivel de triage"></div>
+          <div id="caso-respuesta" aria-live="polite"></div>
+          <button type="button" class="boton principal" id="caso-siguiente" hidden>Siguiente caso</button>
+        </div>
+        <p class="pie">Es un ejercicio académico. El equipo fijó los niveles esperados según el artículo 5 de la Resolución 5596, y ningún profesional de salud los revisó.</p>
+      </div>
+    </section>
+
+    <section id="resultados" class="clara" tabindex="-1" aria-labelledby="t-resultados">
+      <div class="ancho">
+        <h2 id="t-resultados">El sistema no reconoce lo que no está en sus reglas</h2>
+        <p class="entrada" id="resumen-resultados"></p>
+        <div class="dos desigual">
+          <figure class="lamina plana">
+            <div class="desliza" tabindex="0" role="region" aria-label="Matriz de casos"><table class="matriz" id="matriz"></table></div>
+            <figcaption>Cada ficha es un caso. La flecha ↓ indica subtriaje, el error más peligroso: el sistema dio menos urgencia de la esperada. La flecha ↑ indica sobretriaje.</figcaption>
+          </figure>
+          <div class="detalle" id="detalle" aria-live="polite"></div>
+        </div>
+        <dl class="cifras" id="cifras"></dl>
+        <p class="pie">Estas cifras no demuestran eficacia clínica: el equipo escribió tanto las reglas como los casos, y ningún profesional de salud los revisó.</p>
+        <h3>Tres rondas, cada una más difícil</h3>
+        <div class="desliza" tabindex="0" role="region" aria-label="Resultados por ronda">
+          <table class="tabla">
+            <thead><tr><th scope="col">Ronda</th><th scope="col">Concordancia</th><th scope="col">Sensibilidad I y II</th><th scope="col">Subtriaje</th><th scope="col">Qué hicimos después</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>90 %</td><td>100 %</td><td>0 %</td><td>Separamos el compromiso grave del crítico</td></tr>
+              <tr><th scope="row">2</th><td>75 %</td><td>78 %</td><td>20 %</td><td>Agregamos banderas y antecedentes</td></tr>
+              <tr><th scope="row">3</th><td>70 %</td><td>60 %</td><td>20 %</td><td>Congelamos las reglas y reportamos este resultado</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pie">Cada ronda usó 20 casos nuevos, con el nivel esperado fijado antes de correrlos. Como la dificultad aumentó, las rondas no se pueden comparar entre sí.</p>
+        <div class="hallazgo">
+          <h3>¿La lógica difusa acertó más?</h3>
+          <p id="comparacion"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="etica" class="oscura" tabindex="-1" aria-labelledby="t-etica">
+      <div class="ancho">
+        <h2 id="t-etica">¿Por qué no dejamos que decida solo?</h2>
+        <p class="entrada">Porque no detectó 4 de los 10 casos más graves de la validación. No ve al paciente y solo conoce lo que alguien registra.</p>
+        <div class="preguntas">
+          <details open><summary>¿Quién responde por un error?</summary><p>El profesional toma la decisión final. Puede cambiar el nivel sugerido, pero debe escribir el motivo. Antes de un uso real, la institución tendría que definir responsables y guardar un registro permanente.</p></details>
+          <details><summary>¿Trata igual a todas las personas?</summary><p>Cambiamos el sexo, la vereda y la escolaridad en 240 corridas y ningún resultado cambió, porque el motor no usa esos datos. Aun así, puede haber sesgos indirectos. En la segunda ronda, una mujer con síntomas coronarios atípicos quedó en Triage IV. Agregamos una bandera, pero en la tercera falló otro caso sin dolor de pecho.</p></details>
+          <details><summary>¿Qué pasa con los datos?</summary><p>No pide nombres ni documentos. Usa un código temporal, y los datos se borran al cerrar la página. La Ley 1581 de 2012 considera sensibles los datos de salud. El texto libre podría incluir datos personales: el sistema lo advierte, pero no lo bloquea.</p></details>
+          <details><summary>¿Puede dejar a alguien sin atención?</summary><p>No debe usarse para eso. El Triage V indica que el paciente también recibe atención, porque la Resolución 5596 no permite usar el triage para negarla.</p></details>
+          <details><summary>¿Por qué no usamos aprendizaje automático?</summary><p>No hay datos reales del centro. Un modelo entrenado con nuestros casos sintéticos solo aprendería los criterios con los que los escribimos. Además, explicar cada resultado era un requisito, y las reglas lo permiten de forma directa.</p></details>
+        </div>
+        <h3>Qué falta antes de usarlo con pacientes</h3>
+        <ul class="pendientes">
+          <li>Que médicos y enfermeras revisen las reglas, los umbrales y los casos.</li>
+          <li>Cubrir vacíos como la meningitis, la preeclampsia o la fiebre con defensas bajas.</li>
+          <li>Adaptar la valoración del dolor para lactantes.</li>
+          <li>Validarlo con casos reales anonimizados y el aval de un comité de ética.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="cierre" tabindex="-1" aria-labelledby="t-cierre">
+      <div class="ancho">
+        <h2 id="t-cierre">Medir despeja la niebla. Decidir sigue siendo tarea de una persona.</h2>
+        <div class="prosa">
+          <p>El sistema hace visible un conocimiento que suele depender de la experiencia: qué puede significar una frase, qué medir para aclararla y por qué un paciente pasa antes que otro.</p>
+          <p>También muestra su límite. La lógica difusa representa mejor los matices, pero no reemplaza el conocimiento que falta.</p>
+        </div>
+        <div class="botones">
+          <a class="boton principal" href="../prototipo/index.html">Abrir el prototipo</a>
+          <a class="boton" href="../prototipo/clasico/index.html">Ver la versión clásica</a>
+          <a class="boton" href="../docs/informe/Informe_Triaje_San_Rafael.pdf">Leer el informe</a>
+          <a class="boton" href="https://github.com/NicolasCastilloGaleano/TriajeLogicaDifusa">Ver el código en GitHub</a>
+        </div>
+        <p class="pie">Proyecto académico de Ingeniería del Conocimiento, Universidad de Caldas, 2026-2. Usa datos sintéticos y no tiene validación clínica.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="mando" id="mando" role="group" aria-label="Controles de presentación" hidden>
+    <button type="button" id="mando-antes" aria-label="Retroceder">←</button>
+    <span id="mando-donde"></span>
+    <button type="button" id="mando-despues" aria-label="Avanzar">→</button>
+    <button type="button" id="mando-salir">Salir</button>
+  </div>
+
+  <!-- Es el mismo código del prototipo: las demostraciones usan el motor y las reglas reales. -->
+  <script src="../prototipo/js/conocimiento/variables.js"></script>
+  <script src="../prototipo/js/conocimiento/banderas.js"></script>
+  <script src="../prototipo/js/conocimiento/reglas.js"></script>
+  <script src="../prototipo/js/conocimiento/ontologia.js"></script>
+  <script src="../prototipo/js/conocimiento/expresiones.js"></script>
+  <script src="../prototipo/clasico/reglas_si_entonces.js"></script>
+  <script src="../prototipo/js/motor/difuso.js"></script>
+  <script src="../prototipo/js/motor/inferencia.js"></script>
+  <script src="../prototipo/js/motor/explicacion.js"></script>
+  <script src="../prototipo/js/motor/metricas.js"></script>
+  <script src="../prototipo/datos/casos.js"></script>
+  <script src="navegacion.js"></script>
+  <script src="demos.js"></script>
 </body>
 </html>

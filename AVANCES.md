@@ -8,7 +8,7 @@ Sistema experto difuso para priorización de atención en el Centro de Salud Rur
 |---|---|---|
 | Semana 1 | `semana-1` | Base de conocimiento y clasificador con reglas SI-ENTONCES nítidas |
 | Semana 2 | `semana-2` | Motor de inferencia difusa, explicación e interfaz completa |
-| Final | `final` | Validación, matriz ética, manual y página explicativa |
+| Final | `main` | Validación, matriz ética, manual, informe y página de presentación |
 
 ## Qué se agregó en esta entrega
 
@@ -19,16 +19,17 @@ Sistema experto difuso para priorización de atención en el Centro de Salud Rur
   - Antecedentes de riesgo, que solo pueden subir la prioridad.
 - `docs/matriz_etica.md`: riesgos, sesgos, marco legal y análisis de errores.
 - `docs/manual_uso.md`: manual de uso.
-- `pagina/index.html`: página que explica el sistema.
+- `pagina/index.html`: página interactiva para presentar el proyecto. Usa el motor y las reglas del prototipo.
+- `docs/informe/`: informe en formato APA, en Word y PDF.
 
 ## Cómo probarlo
 
+- Página de presentación: abrir `pagina/index.html` en un navegador, sin instalar nada. Debe quedarse en su carpeta, porque usa archivos de `prototipo/` y `docs/`.
 - Prototipo: abrir `prototipo/index.html`.
 - Versión clásica: `prototipo/clasico/index.html`.
 - Pruebas: `node --test "pruebas/*.test.js"`.
 
 ## Pendiente
 
-- Documento en formato APA, README, póster y guion de la demo.
 - Verificar las citas de PALS, AIEPI, NEWS2, Manchester y el marco legal.
 - Revisión de reglas y casos por personal de salud.
